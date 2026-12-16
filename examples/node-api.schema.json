@@ -1,0 +1,13 @@
+{
+  "$comment": "Schema for a Node.js API service.",
+  "NODE_ENV": { "type": "enum", "values": ["development", "test", "production"], "required": true },
+  "PORT": { "type": "port", "required": true },
+  "DATABASE_URL": { "type": "url", "protocols": ["postgres", "postgresql", "mysql"], "required": true },
+  "REDIS_URL": { "type": "url", "protocols": ["redis", "rediss"] },
+  "JWT_SECRET": { "type": "string", "minLength": 32, "required": true },
+  "CORS_ORIGIN": { "type": "url", "protocols": ["https", "http"] },
+  "LOG_LEVEL": { "type": "enum", "values": ["fatal", "error", "warn", "info", "debug", "trace"] },
+  "RATE_LIMIT_PER_MINUTE": { "type": "int", "min": 1, "max": 10000 },
+  "ENABLE_SWAGGER": "bool",
+  "ADMIN_EMAIL": "email"
+}

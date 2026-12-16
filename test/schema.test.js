@@ -108,3 +108,32 @@ test('parseSchema reports invalid JSON', () => {
   assert.throws(() => parseSchema('{ "A": ', 'env.schema.json'), /env.schema.json is not valid JSON/);
   assert.equal(parseSchema('\u{FEFF}{"A":"bool"}').get('A').type, 'bool');
 });
+
+test('the example schemas compile and accept matching values', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { randomBytes } = await import('node:crypto');
+  const { validateEnv } = await import('../src/validate.js');
+  const read = (name) => readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
+
+  const laravel = parseSchema(read('laravel.schema.json'), 'laravel.schema.json');
+  assert.equal(laravel.get('APP_KEY').type, 'regex');
+  const env = [
+    'APP_NAME="My Shop"',
+    'APP_ENV=production',
+    `APP_KEY=base64:${randomBytes(32).toString('base64')}`,
+    'APP_DEBUG=false',
+    'APP_URL=https://shop.example.com',
+    'DB_CONNECTION=mysql',
+    'DB_PORT=3306',
+    'DB_PASSWORD=x',
+    'MAIL_FROM_ADDRESS=orders@shop.example.com',
+  ].join('\n');
+  assert.deepEqual(validateEnv({ env, schema: laravel, preset: 'laravel' }).issues, []);
+  const example = read('laravel.env.example');
+  assert.deepEqual(validateEnv({ env: example, schema: laravel }).issues.map((i) => `${i.code}:${i.key}`), [
+    'empty-value:APP_KEY',
+  ]);
+
+  const node = parseSchema(read('node-api.schema.json'), 'node-api.schema.json');
+  assert.equal(node.size, 10);
+});
