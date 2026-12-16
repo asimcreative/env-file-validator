@@ -1,0 +1,50 @@
+{
+  "name": "env-file-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI that validates .env files against .env.example and a JSON schema: missing, extra and empty keys, types, duplicates, syntax errors, unquoted spaces and Laravel checks (APP_KEY, APP_DEBUG, APP_URL). Never prints secret values.",
+  "type": "module",
+  "bin": {
+    "env-file-validator": "bin/env-file-validator.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/env-file-validator.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dotenv",
+    "env",
+    ".env",
+    "env-example",
+    "validation",
+    "schema",
+    "laravel",
+    "config",
+    "ci",
+    "cli"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/asimcreative/env-file-validator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/env-file-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/env-file-validator/issues"
+  }
+}
