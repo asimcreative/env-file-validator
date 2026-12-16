@@ -39,6 +39,7 @@ test('spaces around "=" are accepted with a warning', () => {
   const { entries, issues } = parseEnv('A = 1\nB= 2\nC =3');
   assert.deepEqual(toObject(entries), { A: '1', B: '2', C: '3' });
   assert.deepEqual(issues.map((i) => i.code), ['spaces-around-equals', 'spaces-around-equals', 'spaces-around-equals']);
+  assert.deepEqual(parseEnv('EMPTY= # just a comment\nALSO=   ').issues, [], 'an empty value with a comment is fine');
 });
 
 test('inline comments need whitespace before "#" in unquoted values', () => {

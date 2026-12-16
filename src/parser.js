@@ -124,7 +124,8 @@ export function parseEnv(source) {
       issues.push(issue('error', 'syntax', lineNo, 'Invalid variable name: use letters, digits and underscores, not starting with a digit'));
       continue;
     }
-    if (/[ \t]$/.test(rawKey) || /^[ \t]/.test(rest.slice(eq + 1))) {
+    const spaced = /^[ \t]+(.*)$/.exec(rest.slice(eq + 1));
+    if (/[ \t]$/.test(rawKey) || (spaced && spaced[1] !== '' && !spaced[1].startsWith('#'))) {
       issues.push(issue('warning', 'spaces-around-equals', lineNo, `Spaces around "=" for ${key}; Docker --env-file and some loaders keep them as part of the name or value`, key));
     }
     if (/[.-]/.test(key)) {
