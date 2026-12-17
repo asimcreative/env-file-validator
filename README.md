@@ -1,11 +1,17 @@
-# env-file-validator
+# env-file-validator: validate .env files against .env.example (Laravel, Node.js, Docker)
 
-**Catch broken `.env` files before they break a deploy: missing and empty keys, wrong types, duplicates, syntax errors, unquoted spaces and Laravel mistakes like a bad `APP_KEY` or `APP_DEBUG=true` in production. Secret values are never printed.**
+env-file-validator is a free, open-source command-line tool for developers and DevOps teams that checks a `.env` file against `.env.example` and an optional JSON schema, and reports missing and empty keys, wrong types, duplicates, syntax errors, unquoted spaces and Laravel mistakes like a bad `APP_KEY` or `APP_DEBUG=true` in production. Secret values are never printed. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+```bash
+npx github:asimcreative/env-file-validator
+```
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![CI](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml)
+
+## Sample output
 
 ```text
 $ env-file-validator --schema env.schema.json --preset laravel
@@ -315,6 +321,32 @@ Quoted values can span lines. If a closing quote is forgotten, the value ends at
 **`duplicate-key` but the app works.** It works by accident: Laravel (phpdotenv) uses the first value, Node's dotenv the last. Delete one.
 
 **Windows line endings.** CRLF files are read correctly.
+
+## FAQ
+
+### Is env-file-validator free?
+
+Yes. It is open source under the MIT licence, has zero dependencies and only needs Node.js 20 or newer.
+
+### Does it print my secret values?
+
+No. Messages name the key and the rule and at most show a mask such as `******** (19 chars)`, and the test suite checks this for every output, so the text and JSON output are safe to keep in CI logs or paste into a ticket.
+
+### Does it only work with Laravel?
+
+No. It checks any project that uses `.env` files, such as Laravel, Node.js, Django or Docker Compose. Only the `--preset laravel` checks (`APP_KEY`, `APP_DEBUG`, `APP_URL` and unquoted spaces) are Laravel-specific.
+
+### How do I stop a deploy when the .env file is broken?
+
+Run it before your deploy steps: it exits with code `1` on errors (or on warnings with `--strict`), so `set -e` in a shell script or a failing CI step stops the deploy. See the Recipes section for a Laravel deploy script, GitHub Actions and GitLab CI.
+
+### Why does Laravel refuse to load my .env file?
+
+A common cause is a value with spaces that is not quoted, such as `APP_NAME=My Shop`: phpdotenv refuses to load the file. env-file-validator reports it as `unquoted-space`, an error with `--preset laravel`. Quote the value: `APP_NAME="My Shop"`.
+
+### Which value wins when a key is defined twice?
+
+It depends on the loader: Laravel (phpdotenv) uses the first value and Node's dotenv the last. That is why `duplicate-key` is an error; delete one of the lines.
 
 ## License
 
