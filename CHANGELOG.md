@@ -1,8 +1,6 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## 1.0.0 - 2026-12-16
 
@@ -10,30 +8,14 @@ First public release.
 
 ### Added
 
-- CLI `env-file-validator [env-file]` that checks `.env` (or any file) and
-  compares it with `.env.example` when present: missing keys are errors,
-  extra keys are warnings (`--ignore-extra`).
-- Required values via `# @required` markers in the example, `"required":
-  true` in the schema or `--require-values` (with `# @optional` exceptions).
-- JSON schema files with the types `string`, `int`, `bool`, `url`, `email`,
-  `enum`, `regex` and `port`, and the options `min`, `max`, `minLength`,
-  `maxLength`, `protocols`, `values`, `pattern` and `flags`. Mistakes in the
-  schema stop the run with exit code `2`.
-- File checks: syntax errors with line numbers, duplicate keys, unquoted
-  values with spaces, `#` in unquoted values, unmatched quotes, spaces around
-  `=`, key names with `.` or `-`, and `${VAR}` references to undefined keys.
-- Laravel preset: `APP_KEY` format and size (32 bytes, or 16 with an
-  `AES-128-*` `APP_CIPHER`), `APP_DEBUG=true` with `APP_ENV=production`,
-  `APP_URL` as an absolute http(s) URL, and unquoted spaces as errors.
-- dotenv-compatible parser: `export` prefix, single, double and backtick
-  quotes, escapes and multi-line values in double quotes, `${VAR}` and
-  `${VAR:-default}` expansion, inline comments, CRLF and BOM handling, and a
-  guard that stops a forgotten closing quote from swallowing the file.
+- CLI `env-file-validator [env-file]` that checks `.env` (or any file) and compares it with `.env.example` when present: missing keys are errors, extra keys are warnings (`--ignore-extra`).
+- Required values via `# @required` markers in the example, `"required": true` in the schema or `--require-values` (with `# @optional` exceptions).
+- JSON schema files with the types `string`, `int`, `bool`, `url`, `email`, `enum`, `regex` and `port`, and the options `min`, `max`, `minLength`, `maxLength`, `protocols`, `values`, `pattern` and `flags`. Mistakes in the schema stop the run with exit code `2`.
+- File checks: syntax errors with line numbers, duplicate keys, unquoted values with spaces, `#` in unquoted values, unmatched quotes, spaces around `=`, key names with `.` or `-`, and `${VAR}` references to undefined keys.
+- Laravel preset: `APP_KEY` format and size (32 bytes, or 16 with an `AES-128-*` `APP_CIPHER`), `APP_DEBUG=true` with `APP_ENV=production`, `APP_URL` as an absolute http(s) URL, and unquoted spaces as errors.
+- dotenv-compatible parser: `export` prefix, single, double and backtick quotes, escapes and multi-line values in double quotes, `${VAR}` and `${VAR:-default}` expansion, inline comments, CRLF and BOM handling, and a guard that stops a forgotten closing quote from swallowing the file.
 - Values are never printed; messages show at most a masked length.
 - Text and JSON output, `--strict`, `--quiet` and `--no-color`.
-- Exit codes: `0` no errors, `1` errors (or warnings with `--strict`), `2`
-  usage, file or schema errors.
-- Example schemas for Laravel and Node.js APIs, and an annotated
-  `.env.example`.
-- Library API: `parseEnv`, `validateEnv`, `parseSchema`, `checkValue`,
-  `checkAppKey`, `mask` and the formatters.
+- Exit codes: `0` no errors, `1` errors (or warnings with `--strict`), `2` usage, file or schema errors.
+- Example schemas for Laravel and Node.js APIs, and an annotated `.env.example`.
+- Library API: `parseEnv`, `validateEnv`, `parseSchema`, `checkValue`, `checkAppKey`, `mask` and the formatters.
