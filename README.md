@@ -1,14 +1,17 @@
-# env-file-validator
+# env-file-validator: validate .env files against .env.example (Laravel, Node.js, Docker)
 
-**Catch broken `.env` files before they break a deploy: missing and empty
-keys, wrong types, duplicates, syntax errors, unquoted spaces and Laravel
-mistakes like a bad `APP_KEY` or `APP_DEBUG=true` in production. Secret
-values are never printed.**
+env-file-validator is a free, open-source command-line tool for developers and DevOps teams that checks a `.env` file against `.env.example` and an optional JSON schema, and reports missing and empty keys, wrong types, duplicates, syntax errors, unquoted spaces and Laravel mistakes like a bad `APP_KEY` or `APP_DEBUG=true` in production. Secret values are never printed. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+```bash
+npx github:asimcreative/env-file-validator
+```
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![CI](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml)
+
+## Sample output
 
 ```text
 $ env-file-validator --schema env.schema.json --preset laravel
@@ -34,41 +37,19 @@ FAILED: 7 errors, 2 warnings
 
 ## Why
 
-Most "the site is down after deploy" incidents on small projects come down
-to the `.env` file: a key added to `.env.example` but never set on the
-server, a password with a space that is not quoted, a copied `APP_KEY` that
-lost a character, `APP_DEBUG=true` left on in production, or the same key
-twice with different values. The app often boots anyway and fails later, on
-the first email, queue job or encrypted cookie.
+Most "the site is down after deploy" incidents on small projects come down to the `.env` file: a key added to `.env.example` but never set on the server, a password with a space that is not quoted, a copied `APP_KEY` that lost a character, `APP_DEBUG=true` left on in production, or the same key twice with different values. The app often boots anyway and fails later, on the first email, queue job or encrypted cookie.
 
-`env-file-validator` checks the file in a fraction of a second, from a
-terminal, a deploy script or CI, and tells you exactly which line is wrong
-without ever showing the secret on that line. That last part matters: the
-output is safe to paste into a ticket or keep in CI logs.
+`env-file-validator` checks the file in a fraction of a second, from a terminal, a deploy script or CI, and tells you exactly which line is wrong without ever showing the secret on that line. That last part matters: the output is safe to paste into a ticket or keep in CI logs.
 
 ## Features
 
-- **Compare with `.env.example`**: keys missing from `.env` are errors, keys
-  not in the example are warnings (`--ignore-extra` to silence).
-- **Required values**: mark keys with `# @required` in `.env.example`, use
-  `"required": true` in the schema, or `--require-values` for all keys
-  (with `# @optional` exceptions). Empty required values are errors.
-- **Schema types** in a small JSON file: `string`, `int`, `bool`, `url`,
-  `email`, `enum`, `regex` and `port`, with `min`/`max`, `minLength`/
-  `maxLength`, `protocols`, `values` and `pattern`.
-- **File problems**: syntax errors with line numbers, duplicate keys,
-  unquoted values with spaces, `#` inside unquoted values, unmatched quotes,
-  spaces around `=`, odd key names and `${VAR}` references to undefined keys.
-- **Laravel preset** (`--preset laravel`): `APP_KEY` must be `base64:` plus a
-  32-byte key (16 bytes for an `AES-128-*` `APP_CIPHER`), `APP_DEBUG=true`
-  with `APP_ENV=production` is flagged, `APP_URL` must be an absolute http(s)
-  URL, and unquoted spaces become errors because phpdotenv refuses them.
-- **Never prints values**: messages name the key and the rule, and at most
-  show `******** (19 chars)`. The test suite checks this for every output.
-- **dotenv-compatible parser**: `export` prefix, single, double and backtick
-  quotes, escapes (`\n`, `\t`, `\"`, `\\`, `\$`) and multi-line values in
-  double quotes, `${VAR}` and `${VAR:-default}` expansion, inline comments,
-  CRLF line endings and a UTF-8 BOM.
+- **Compare with `.env.example`**: keys missing from `.env` are errors, keys not in the example are warnings (`--ignore-extra` to silence).
+- **Required values**: mark keys with `# @required` in `.env.example`, use `"required": true` in the schema, or `--require-values` for all keys (with `# @optional` exceptions). Empty required values are errors.
+- **Schema types** in a small JSON file: `string`, `int`, `bool`, `url`, `email`, `enum`, `regex` and `port`, with `min`/`max`, `minLength`/ `maxLength`, `protocols`, `values` and `pattern`.
+- **File problems**: syntax errors with line numbers, duplicate keys, unquoted values with spaces, `#` inside unquoted values, unmatched quotes, spaces around `=`, odd key names and `${VAR}` references to undefined keys.
+- **Laravel preset** (`--preset laravel`): `APP_KEY` must be `base64:` plus a 32-byte key (16 bytes for an `AES-128-*` `APP_CIPHER`), `APP_DEBUG=true` with `APP_ENV=production` is flagged, `APP_URL` must be an absolute http(s) URL, and unquoted spaces become errors because phpdotenv refuses them.
+- **Never prints values**: messages name the key and the rule, and at most show `******** (19 chars)`. The test suite checks this for every output.
+- **dotenv-compatible parser**: `export` prefix, single, double and backtick quotes, escapes (`\n`, `\t`, `\"`, `\\`, `\$`) and multi-line values in double quotes, `${VAR}` and `${VAR:-default}` expansion, inline comments, CRLF line endings and a UTF-8 BOM.
 - **Text or JSON output**, `--strict` to fail on warnings, clear exit codes.
 - **Zero dependencies**: Node.js 20+ only.
 
@@ -101,9 +82,7 @@ npm install --save-dev github:asimcreative/env-file-validator
 }
 ```
 
-Requires Node.js 20 or newer. It works for any project that uses `.env`
-files (Laravel, Node.js, Django, Docker Compose); only the preset is
-Laravel-specific.
+Requires Node.js 20 or newer. It works for any project that uses `.env` files (Laravel, Node.js, Django, Docker Compose); only the preset is Laravel-specific.
 
 ## Usage
 
@@ -158,9 +137,7 @@ The marker is an ordinary inline comment, so every loader ignores it.
 }
 ```
 
-A rule is either a type name or an object. Keys starting with `$` (such as
-`$comment`) are ignored. Unknown types or properties stop the run with exit
-code `2`, so a typo in the schema cannot silently disable a check.
+A rule is either a type name or an object. Keys starting with `$` (such as `$comment`) are ignored. Unknown types or properties stop the run with exit code `2`, so a typo in the schema cannot silently disable a check.
 
 | Type | Accepts | Options |
 | --- | --- | --- |
@@ -173,10 +150,7 @@ code `2`, so a typo in the schema cannot silently disable a check.
 | `regex` | values matching a JavaScript regular expression | `pattern` (required), `flags` |
 | `port` | `1` to `65535` | |
 
-Every rule also takes `required` (`true` means the key must exist and must
-not be empty) and `description`. Empty values of optional keys are not type
-checked. Ready-made schemas: [`examples/laravel.schema.json`](examples/laravel.schema.json)
-and [`examples/node-api.schema.json`](examples/node-api.schema.json).
+Every rule also takes `required` (`true` means the key must exist and must not be empty) and `description`. Empty values of optional keys are not type checked. Ready-made schemas: [`examples/laravel.schema.json`](examples/laravel.schema.json) and [`examples/node-api.schema.json`](examples/node-api.schema.json).
 
 ### JSON output
 
@@ -326,9 +300,7 @@ MIIBOgIBAAJBAKj34
 -----END KEY-----"
 ```
 
-Quoted values can span lines. If a closing quote is forgotten, the value
-ends at the next line that looks like an assignment (`UPPER_CASE=`), which
-is reported as an unterminated value, and checking continues from there.
+Quoted values can span lines. If a closing quote is forgotten, the value ends at the next line that looks like an assignment (`UPPER_CASE=`), which is reported as an unterminated value, and checking continues from there.
 
 ## Exit codes
 
@@ -340,25 +312,42 @@ is reported as an unterminated value, and checking continues from there.
 
 ## Troubleshooting
 
-**"note: no .env.example found".** Only the syntax and duplicate checks
-ran. Point to the reference with `--example path/to/file`, or add
-`--schema`/`--preset`.
+**"note: no .env.example found".** Only the syntax and duplicate checks ran. Point to the reference with `--example path/to/file`, or add `--schema`/`--preset`.
 
-**A key in the example has a real default and may stay as it is.** That is
-fine: empty values are only errors for required keys. Use `# @optional` to
-exempt a key from `--require-values`.
+**A key in the example has a real default and may stay as it is.** That is fine: empty values are only errors for required keys. Use `# @optional` to exempt a key from `--require-values`.
 
-**`undefined-reference` for a variable set by the server.** `${VAR}` is
-resolved from keys defined earlier in the same file. If the value comes from
-the real environment at runtime, the warning is expected; type checks are
-skipped for that key.
+**`undefined-reference` for a variable set by the server.** `${VAR}` is resolved from keys defined earlier in the same file. If the value comes from the real environment at runtime, the warning is expected; type checks are skipped for that key.
 
-**`duplicate-key` but the app works.** It works by accident: Laravel
-(phpdotenv) uses the first value, Node's dotenv the last. Delete one.
+**`duplicate-key` but the app works.** It works by accident: Laravel (phpdotenv) uses the first value, Node's dotenv the last. Delete one.
 
 **Windows line endings.** CRLF files are read correctly.
 
+## FAQ
+
+### Is env-file-validator free?
+
+Yes. It is open source under the MIT licence, has zero dependencies and only needs Node.js 20 or newer.
+
+### Does it print my secret values?
+
+No. Messages name the key and the rule and at most show a mask such as `******** (19 chars)`, and the test suite checks this for every output, so the text and JSON output are safe to keep in CI logs or paste into a ticket.
+
+### Does it only work with Laravel?
+
+No. It checks any project that uses `.env` files, such as Laravel, Node.js, Django or Docker Compose. Only the `--preset laravel` checks (`APP_KEY`, `APP_DEBUG`, `APP_URL` and unquoted spaces) are Laravel-specific.
+
+### How do I stop a deploy when the .env file is broken?
+
+Run it before your deploy steps: it exits with code `1` on errors (or on warnings with `--strict`), so `set -e` in a shell script or a failing CI step stops the deploy. See the Recipes section for a Laravel deploy script, GitHub Actions and GitLab CI.
+
+### Why does Laravel refuse to load my .env file?
+
+A common cause is a value with spaces that is not quoted, such as `APP_NAME=My Shop`: phpdotenv refuses to load the file. env-file-validator reports it as `unquoted-space`, an error with `--preset laravel`. Quote the value: `APP_NAME="My Shop"`.
+
+### Which value wins when a key is defined twice?
+
+It depends on the loader: Laravel (phpdotenv) uses the first value and Node's dotenv the last. That is why `duplicate-key` is an error; delete one of the lines.
+
 ## License
 
-[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Made in Karachi by
-[asimsaleem.dev](https://www.asimsaleem.dev).
+[MIT](LICENSE) © 2026 Muhammad Asim Saleem. Made in Karachi by [asimsaleem.dev](https://www.asimsaleem.dev).
