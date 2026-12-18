@@ -63,10 +63,16 @@ export function compileSchema(raw, source = 'schema') {
         if (rule[p] !== undefined && !(Number.isInteger(rule[p]) && rule[p] >= 0)) throw new SchemaError(`${where}: "${p}" must be a whole number`);
         compiled[p] = rule[p];
       }
+      if (compiled.minLength !== undefined && compiled.maxLength !== undefined && compiled.minLength > compiled.maxLength) {
+        throw new SchemaError(`${where}: "minLength" is greater than "maxLength", so no value can pass`);
+      }
     } else if (type === 'int') {
       for (const p of ['min', 'max']) {
         if (rule[p] !== undefined && !Number.isInteger(rule[p])) throw new SchemaError(`${where}: "${p}" must be a whole number`);
         compiled[p] = rule[p];
+      }
+      if (compiled.min !== undefined && compiled.max !== undefined && compiled.min > compiled.max) {
+        throw new SchemaError(`${where}: "min" is greater than "max", so no value can pass`);
       }
     } else if (type === 'url') {
       const protocols = rule.protocols ?? ['http', 'https'];
