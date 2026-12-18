@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Schema rules with `min` greater than `max` (int) or `minLength` greater than `maxLength` (string) are now rejected as schema mistakes (exit code `2`) instead of silently failing every value.
+
 ## 1.0.0 - 2026-12-16
 
 First public release.

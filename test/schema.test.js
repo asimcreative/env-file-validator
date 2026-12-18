@@ -98,7 +98,10 @@ test('compileSchema rejects mistakes with a clear message', () => {
     [{ A: { type: 'int', min: 1.5 } }, /"min" must be a whole number/],
     [{ A: { required: 'yes' } }, /"required" must be true or false/],
     [{ A: { type: 'url', protocols: [] } }, /"protocols" must be a list/],
+    [{ A: { type: 'int', min: 10, max: 1 } }, /A: "min" is greater than "max"/],
+    [{ A: { type: 'string', minLength: 8, maxLength: 4 } }, /A: "minLength" is greater than "maxLength"/],
   ];
+  assert.equal(compileSchema({ A: { type: 'int', min: 5, max: 5 } }).get('A').max, 5, 'min equal to max is allowed');
   for (const [schema, message] of cases) {
     assert.throws(() => compileSchema(schema), (err) => err instanceof SchemaError && message.test(err.message), JSON.stringify(schema));
   }
