@@ -1,6 +1,6 @@
 {
   "name": "env-file-validator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency CLI that validates .env files against .env.example and a JSON schema: missing, extra and empty keys, types, duplicates, syntax errors, unquoted spaces and Laravel checks (APP_KEY, APP_DEBUG, APP_URL). Never prints secret values.",
   "type": "module",
   "bin": {
