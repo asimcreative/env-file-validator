@@ -59,7 +59,7 @@ export function validateEnv({ env, envName = '.env', example, exampleName = '.en
       code: 'duplicate-key',
       key,
       line: lines[1],
-      message: `${key} is defined ${lines.length} times (lines ${lines.join(', ')}); loaders disagree on which value wins`,
+      message: `${key} is defined ${lines.length} times (lines ${lines.join(', ')}); only the last value is used`,
     });
   }
 

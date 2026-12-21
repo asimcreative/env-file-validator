@@ -191,7 +191,7 @@ export function parseEnv(source) {
   return { entries, issues };
 }
 
-/** Plain object of the parsed values. For duplicate keys the last one wins, as in dotenv for Node. */
+/** Plain object of the parsed values. For duplicate keys the last one wins, as in dotenv for Node and phpdotenv. */
 export function toObject(entries) {
   const out = {};
   for (const e of entries) out[e.key] = e.value;
