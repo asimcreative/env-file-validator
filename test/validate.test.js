@@ -32,7 +32,7 @@ test('empty values only fail when required', () => {
 test('duplicate keys are errors in .env and warnings in the example', () => {
   const result = validateEnv({ env: 'A=1\nB=2\nA=3\nA=4\n', example: 'A=\nB=\nB=\n' });
   assert.deepEqual(list(result), ['error:duplicate-key:A@3', 'warning:duplicate-key:B@3']);
-  assert.equal(result.issues[0].message, 'A is defined 3 times (lines 1, 3, 4); loaders disagree on which value wins');
+  assert.equal(result.issues[0].message, 'A is defined 3 times (lines 1, 3, 4); only the last value is used');
   assert.equal(result.issues[1].file, '.env.example');
 });
 

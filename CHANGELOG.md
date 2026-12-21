@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Schema rules with `min` greater than `max` (int) or `minLength` greater than `maxLength` (string) are now rejected as schema mistakes (exit code `2`) instead of silently failing every value.
+- The `duplicate-key` message and the README said that loaders disagree and that Laravel (phpdotenv) uses the first value. Checked with phpdotenv 5.8 and dotenv 18: both use the last value. The message now says "only the last value is used".
 
 ## 1.0.0 - 2026-12-16
 

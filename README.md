@@ -22,7 +22,7 @@ ERRORS (7)
   .env:3   APP_KEY decodes to 8 bytes; AES-256-CBC needs 32. Run php artisan key:generate (value: ******** (19 chars))  [laravel-app-key]
   .env:9   DB_PORT must be a port number (1-65535) (value: ****** (6 chars))  [type]
   .env:12  DB_PASSWORD is required but empty  [empty-value]
-  .env:13  DB_USERNAME is defined 2 times (lines 11, 13); loaders disagree on which value wins  [duplicate-key]
+  .env:13  DB_USERNAME is defined 2 times (lines 11, 13); only the last value is used  [duplicate-key]
   .env:17  MAIL_FROM_ADDRESS must be an email address (value: ******** (11 chars))  [type]
   .env     MAIL_HOST is in .env.example but missing from .env  [missing-key]
 
@@ -201,7 +201,7 @@ Every rule also takes `required` (`true` means the key must exist and must not b
 | `syntax` | error | Line is not `KEY=value`, invalid name, unterminated quote, text after a closing quote. |
 | `missing-key` | error | Key from the example or a required schema key is not in the file. |
 | `empty-value` | error | Required key has an empty value. |
-| `duplicate-key` | error | Key is set more than once. dotenv for Node keeps the last value, phpdotenv the first. (Warning in the example file.) |
+| `duplicate-key` | error | Key is set more than once. The usual loaders (phpdotenv in Laravel, dotenv for Node) keep the last value, so the earlier line has no effect. (Warning in the example file.) |
 | `type` | error | Value does not match its schema type. |
 | `unquoted-space` | warning | `KEY=two words`. Error with `--preset laravel`. |
 | `inline-hash` | warning | `KEY=abc#123`: some loaders cut the value at `#`. |
@@ -318,7 +318,7 @@ Quoted values can span lines. If a closing quote is forgotten, the value ends at
 
 **`undefined-reference` for a variable set by the server.** `${VAR}` is resolved from keys defined earlier in the same file. If the value comes from the real environment at runtime, the warning is expected; type checks are skipped for that key.
 
-**`duplicate-key` but the app works.** It works by accident: Laravel (phpdotenv) uses the first value, Node's dotenv the last. Delete one.
+**`duplicate-key` but the app works.** Laravel (phpdotenv) and Node's dotenv both use the last value, so the earlier line is dead: someone who edits that one sees no change. Delete one.
 
 **Windows line endings.** CRLF files are read correctly.
 
@@ -346,7 +346,7 @@ A common cause is a value with spaces that is not quoted, such as `APP_NAME=My S
 
 ### Which value wins when a key is defined twice?
 
-It depends on the loader: Laravel (phpdotenv) uses the first value and Node's dotenv the last. That is why `duplicate-key` is an error; delete one of the lines.
+The last one, in Laravel (phpdotenv 5) as well as Node's dotenv. The earlier line has no effect, and editing it by mistake changes nothing. That is why `duplicate-key` is an error; delete one of the lines.
 
 ## License
 
