@@ -43,8 +43,14 @@ export function validateEnv({ env, envName = '.env', example, exampleName = '.en
   const parsed = parseEnv(env);
   const values = toObject(parsed.entries);
   const lineOf = new Map();
-  for (const e of parsed.entries) lineOf.set(e.key, e.line);
-  const unresolved = new Set(parsed.entries.filter((e) => e.unresolved.length).map((e) => e.key));
+  // Keys whose value depends on a ${VAR} that this file does not define. The
+  // real value is only known at runtime, so checks on the value are skipped.
+  const unresolved = new Set();
+  for (const e of parsed.entries) {
+    lineOf.set(e.key, e.line);
+    if (e.unresolved.length) unresolved.add(e.key);
+    else unresolved.delete(e.key);
+  }
 
   for (const item of parsed.issues) {
     if (item.code === 'unquoted-space' && preset === 'laravel') {
@@ -107,13 +113,14 @@ export function validateEnv({ env, envName = '.env', example, exampleName = '.en
         missing.add(key);
         add(envName, { level: 'error', code: 'missing-key', key, message: `${key} is required but missing from ${envName}` });
       }
-    } else if (values[key] === '') {
+    } else if (values[key] === '' && !unresolved.has(key)) {
       add(envName, { level: 'error', code: 'empty-value', key, line: lineOf.get(key), message: `${key} is required but empty` });
     }
   }
 
   if (preset === 'laravel') {
     for (const item of laravelChecks(values, { skip: missing })) {
+      if (unresolved.has(item.key)) continue;
       const extra = item.key === 'APP_KEY' && values.APP_KEY !== undefined ? { masked: mask(values.APP_KEY) } : {};
       add(envName, { ...item, line: lineOf.get(item.key), ...extra });
     }

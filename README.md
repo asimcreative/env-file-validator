@@ -316,7 +316,7 @@ Quoted values can span lines. If a closing quote is forgotten, the value ends at
 
 **A key in the example has a real default and may stay as it is.** That is fine: empty values are only errors for required keys. Use `# @optional` to exempt a key from `--require-values`.
 
-**`undefined-reference` for a variable set by the server.** `${VAR}` is resolved from keys defined earlier in the same file. If the value comes from the real environment at runtime, the warning is expected; type checks are skipped for that key.
+**`undefined-reference` for a variable set by the server.** `${VAR}` is resolved from keys defined earlier in the same file. If the value comes from the real environment at runtime, the warning is expected; the type, required-value and Laravel checks are skipped for that key, because its value is not known here.
 
 **`duplicate-key` but the app works.** Laravel (phpdotenv) and Node's dotenv both use the last value, so the earlier line is dead: someone who edits that one sees no change. Delete one.
 
