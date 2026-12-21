@@ -110,3 +110,18 @@ test('no value ever appears in the issues', () => {
   const json = JSON.stringify(result);
   for (const secret of secrets) assert.equal(json.includes(secret), false, secret);
 });
+
+test('values that come from the server environment are not reported as empty or invalid', () => {
+  const env = 'APP_KEY=${SERVER_APP_KEY}\nAPP_URL=${SCHEME}://shop.example\nDB_PASSWORD="${SERVER_DB_PASSWORD}"\n';
+  const example = 'APP_KEY= # @required\nAPP_URL=\nDB_PASSWORD= # @required\n';
+  assert.deepEqual(list(validateEnv({ env, example, preset: 'laravel', requireValues: true })), [
+    'warning:undefined-reference:APP_KEY@1',
+    'warning:undefined-reference:APP_URL@2',
+    'warning:undefined-reference:DB_PASSWORD@3',
+  ]);
+  // The last definition counts: this one really is empty.
+  const twice = validateEnv({ env: 'A=${SERVER_A}\nA=\n', example: 'A= # @required\n' });
+  assert.ok(list(twice).includes('error:empty-value:A@2'));
+  // A reference that this file does define is still checked.
+  assert.ok(list(validateEnv({ env: 'B=\nA=${B}\n', example: 'A= # @required\nB=\n' })).includes('error:empty-value:A@2'));
+});

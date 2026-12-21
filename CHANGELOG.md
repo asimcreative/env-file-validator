@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Schema rules with `min` greater than `max` (int) or `minLength` greater than `maxLength` (string) are now rejected as schema mistakes (exit code `2`) instead of silently failing every value.
 - The `duplicate-key` message and the README said that loaders disagree and that Laravel (phpdotenv) uses the first value. Checked with phpdotenv 5.8 and dotenv 18: both use the last value. The message now says "only the last value is used".
+- A required key set from the server environment, such as `DB_PASSWORD=${SERVER_DB_PASSWORD}`, was reported as "required but empty", and the Laravel preset called `APP_KEY=${...}` empty and `APP_URL=${SCHEME}://...` invalid. These keys now get only the `undefined-reference` warning, as the README already said for type checks.
 
 ## 1.0.0 - 2026-12-16
 
