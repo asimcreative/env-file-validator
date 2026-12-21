@@ -174,7 +174,7 @@ test('help, version and the bin script', async () => {
   assert.match(io.out, /Usage:\n  env-file-validator \[env-file\] \[options\]/);
   const v = capture();
   await main(['--version'], v);
-  assert.equal(v.out, '1.0.0\n');
+  assert.equal(v.out, '1.0.1\n');
 
   const run = (args) =>
     new Promise((resolve) => execFile(process.execPath, [BIN, ...args], (error, stdout) => resolve({ code: error ? error.code : 0, stdout })));
