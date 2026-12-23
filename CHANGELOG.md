@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `${NAME-default}` (without the colon) was read as a reference to a variable called `NAME-default`, so it expanded to an empty value and warned about an undefined reference. The default is now used when `NAME` is unset, as in Docker Compose; `${NAME:-default}` still also covers an empty value.
+
 ## 1.0.1 - 2026-12-21
 
 ### Fixed

@@ -60,18 +60,20 @@ function readQuoted(lines, startIndex, firstChunk, quote) {
 }
 
 /**
- * Expands ${NAME} and ${NAME:-default} using keys defined earlier in the
- * file.
+ * Expands ${NAME}, ${NAME:-default} (default when unset or empty) and
+ * ${NAME-default} (default only when unset) using keys defined earlier in
+ * the file, as Docker Compose does. A hyphen ends the name, so ${A-B} is A
+ * with the default B, not a variable called "A-B".
  */
 function expand(value, defined) {
   const refs = [];
   const unresolved = [];
-  const out = value.replace(/\$\{([A-Za-z_][A-Za-z0-9_.-]*)(?::?-([^}]*))?\}/g, (match, name, fallback) => {
+  const out = value.replace(/\$\{([A-Za-z_][A-Za-z0-9_.]*)(?:(:?)-([^}]*))?\}/g, (match, name, colon, fallback) => {
     refs.push(name);
-    if (defined.has(name) && defined.get(name) !== '') return defined.get(name);
-    if (fallback !== undefined) return fallback;
-    if (!defined.has(name)) unresolved.push(name);
-    return '';
+    const current = defined.get(name);
+    if (fallback !== undefined && (current === undefined || (colon === ':' && current === ''))) return fallback;
+    if (current === undefined) unresolved.push(name);
+    return current ?? '';
   });
   return { value: out, refs, unresolved };
 }

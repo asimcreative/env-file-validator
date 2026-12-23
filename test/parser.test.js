@@ -199,3 +199,10 @@ test('multi-line JSON values and the forgotten-quote guard', () => {
   assert.deepEqual(toObject(entries), { B: '2', C: '3' });
   assert.deepEqual(issues.map((i) => [i.line, i.message]), [[1, 'Unterminated double-quoted value for A']]);
 });
+
+test('${VAR-default} uses the default only when VAR is unset, ${VAR:-default} also when empty', () => {
+  const { entries, issues } = parseEnv(['EMPTY=', 'SET=x', 'A=${UNSET-fallback}', 'B=${EMPTY-fallback}', 'C=${EMPTY:-fallback}', 'D=${SET-fallback}'].join('\n'));
+  assert.deepEqual(toObject(entries), { EMPTY: '', SET: 'x', A: 'fallback', B: '', C: 'fallback', D: 'x' });
+  assert.deepEqual(issues, []);
+  assert.deepEqual(entries.find((e) => e.key === 'A').refs, ['UNSET']);
+});
