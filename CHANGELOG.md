@@ -10,6 +10,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## 1.0.1 - 2026-12-21
 
+Published to npm as `@asimcreative/env-file-validator`.
+
 ### Fixed
 
 - Schema rules with `min` greater than `max` (int) or `minLength` greater than `maxLength` (string) are now rejected as schema mistakes (exit code `2`) instead of silently failing every value.
