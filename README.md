@@ -3,13 +3,14 @@
 env-file-validator is a free, open-source command-line tool for developers and DevOps teams that checks a `.env` file against `.env.example` and an optional JSON schema, and reports missing and empty keys, wrong types, duplicates, syntax errors, unquoted spaces and Laravel mistakes like a bad `APP_KEY` or `APP_DEBUG=true` in production. Secret values are never printed. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 ```bash
-npx github:asimcreative/env-file-validator
+npx @asimcreative/env-file-validator
 ```
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Node.js 20+](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![CI](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/env-file-validator/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@asimcreative/env-file-validator.svg)](https://www.npmjs.com/package/@asimcreative/env-file-validator)
 
 ## Sample output
 
@@ -58,20 +59,20 @@ Most "the site is down after deploy" incidents on small projects come down to th
 Run it once without installing:
 
 ```bash
-npx github:asimcreative/env-file-validator
+npx @asimcreative/env-file-validator
 ```
 
 Install the command globally:
 
 ```bash
-npm install -g github:asimcreative/env-file-validator
+npm install -g @asimcreative/env-file-validator
 env-file-validator
 ```
 
 Or add it to a project as a dev dependency:
 
 ```bash
-npm install --save-dev github:asimcreative/env-file-validator
+npm install --save-dev @asimcreative/env-file-validator
 ```
 
 ```json
@@ -223,7 +224,7 @@ Every rule also takes `required` (`true` means the key must exist and must not b
 set -e
 cd /home/user/app
 git pull --ff-only
-npx -y github:asimcreative/env-file-validator --preset laravel --schema env.schema.json
+npx -y @asimcreative/env-file-validator --preset laravel --schema env.schema.json
 composer install --no-dev --optimize-autoloader
 php artisan migrate --force
 php artisan config:cache
@@ -237,7 +238,7 @@ GitHub Actions step:
 
 ```yaml
 - name: Validate .env.testing
-  run: npx -y github:asimcreative/env-file-validator .env.testing --schema env.schema.json --strict
+  run: npx -y @asimcreative/env-file-validator .env.testing --schema env.schema.json --strict
 ```
 
 GitLab CI job that checks the real file from a protected variable:
@@ -247,7 +248,7 @@ env-check:
   image: node:22-alpine
   script:
     - printf '%s' "$PRODUCTION_ENV" > .env.production
-    - npx -y github:asimcreative/env-file-validator .env.production --preset laravel --schema env.schema.json -f json
+    - npx -y @asimcreative/env-file-validator .env.production --preset laravel --schema env.schema.json -f json
 ```
 
 The output never contains values, so the job log is safe to keep.
@@ -256,7 +257,7 @@ The output never contains values, so the job log is safe to keep.
 
 ```cron
 # 06:00 daily. cron mails any output; --quiet keeps clean runs silent.
-0 6 * * *  for d in /home/*/public_html; do [ -f "$d/.env" ] && (cd "$d" && npx -y github:asimcreative/env-file-validator --preset laravel --quiet || echo "^ $d"); done
+0 6 * * *  for d in /home/*/public_html; do [ -f "$d/.env" ] && (cd "$d" && npx -y @asimcreative/env-file-validator --preset laravel --quiet || echo "^ $d"); done
 ```
 
 ### Git pre-commit hook
@@ -270,7 +271,7 @@ npx --no-install env-file-validator --quiet
 
 ```js
 import { readFileSync } from 'node:fs';
-import { validateEnv, parseSchema } from 'env-file-validator';
+import { validateEnv, parseSchema } from '@asimcreative/env-file-validator';
 
 const result = validateEnv({
   env: readFileSync('.env', 'utf8'),
